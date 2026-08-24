@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-slate-900 text-slate-100 scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusantaraWeather — SaaS Weather & Climate Intelligence API</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 selection:bg-cyan-500 selection:text-white">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-900/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-cyan-500/20">
+          NW
+        </div>
+        <div>
+          <span class="font-bold text-lg text-white tracking-tight">Nusantara<span class="text-cyan-400">Weather</span></span>
+          <span class="ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">SaaS API v1</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#features" class="hover:text-cyan-400 transition-colors">Fitur Platform</a>
+        <a href="#explorer" class="hover:text-cyan-400 transition-colors">50+ Dataset Kota</a>
+        <a href="#console" class="hover:text-cyan-400 transition-colors">API Console Tester</a>
+        <a href="#docs" class="hover:text-cyan-400 transition-colors">Dokumentasi API</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div id="guest-nav-actions" class="flex items-center gap-2">
+          <button onclick="openModal('login-modal')" class="px-4 py-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors">
+            Masuk
+          </button>
+          <button onclick="openModal('register-modal')" class="px-4 py-2 text-sm font-semibold rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition-all shadow-md shadow-cyan-500/20">
+            Daftar Gratis
+          </button>
+        </div>
+
+        <div id="user-nav-actions" class="hidden flex items-center gap-3">
+          <span id="nav-user-name" class="text-sm font-medium text-cyan-400">Developer</span>
+          <button onclick="logout()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500/20 transition-all">
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative py-16 md:py-24 border-b border-slate-800 overflow-hidden bg-gradient-to-b from-slate-900 to-slate-950">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-900/20 via-transparent to-transparent pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold mb-6">
+          <span>🚀 Enterprise-Grade Weather & Climate API</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+          Penyedia API Data Cuaca & Iklim <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Nusantara Indonesia</span>
+        </h1>
+        <p class="text-lg text-slate-400 mb-8 leading-relaxed">
+          Akses data cuaca presisi tinggi, Indeks Kualitas Udara (AQI), kelembaban, tekanan udara, dan proyeksi hujan untuk <strong>50+ kota di Indonesia</strong> menggunakan autentikasi API Key terenkripsi.
+        </p>
+        
+        <div class="flex flex-wrap gap-4">
+          <button onclick="openModal('register-modal')" class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition-all shadow-lg shadow-cyan-500/25 flex items-center gap-2">
+            <span>Dapatkan API Key Gratis</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+          <a href="#console" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700 transition-all">
+            Uji Coba API Console
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FITUR PLATFORM SECTION -->
+  <section id="features" class="py-16 border-b border-slate-800 bg-slate-900 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Keunggulan Platform SaaS</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Fitur Utama NusantaraWeather API</h2>
+        <p class="text-sm text-slate-400 mt-2">Arsitektur penyedia API terenkripsi siap pakai untuk developer dan pengembang aplikasi.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 hover:border-cyan-500/50 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-2xl font-bold mb-4 group-hover:scale-110 transition-transform">
+            🔑
+          </div>
+          <h3 class="font-bold text-white text-lg mb-2">Manajemen API Key & Quota</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Terbitkan dan cabut API Key kapan saja. Setiap panggilan API dihitung secara otomatis dengan pembatasan rate limit.</p>
+        </div>
+
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 hover:border-cyan-500/50 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-2xl font-bold mb-4 group-hover:scale-110 transition-transform">
+            🗺️
+          </div>
+          <h3 class="font-bold text-white text-lg mb-2">50+ Dataset Kota Nusantara</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Data lengkap suhu (°C), kelembaban (%), tekanan udara, Indeks AQI, UV index, dan stasiun BMKG dari Sumatera hingga Papua.</p>
+        </div>
+
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 hover:border-cyan-500/50 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl font-bold mb-4 group-hover:scale-110 transition-transform">
+            🚀
+          </div>
+          <h3 class="font-bold text-white text-lg mb-2">Vercel & Supabase Ready</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Siap dideploy dalam hitungan detik ke Vercel Serverless dan terhubung dengan PostgreSQL Cloud Supabase.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD DEVELOPER CONSOLE (UNTUK USER LOGGED IN) -->
+  <section id="dashboard-section" class="hidden py-12 border-b border-slate-800 bg-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            <span>🔑 Console Dashboard Developer</span>
+          </h2>
+          <p class="text-sm text-slate-400">Kelola API Key, pantau penggunaan kuota, dan lihat statistik panggilan API Anda.</p>
+        </div>
+        <button onclick="generateNewKey()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm shadow-md shadow-cyan-500/20 flex items-center gap-2 self-start md:self-auto">
+          <span>+ Buat API Key Baru</span>
+        </button>
+      </div>
+
+      <!-- USER STATS CARDS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-5">
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Status Akun</span>
+          <div class="mt-2 flex items-center justify-between">
+            <span id="dash-user-name" class="font-bold text-white text-lg">Developer</span>
+            <span id="dash-plan-tier" class="px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">Free Plan</span>
+          </div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-5">
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total API Key Aktif</span>
+          <div id="dash-active-keys-count" class="mt-2 text-2xl font-extrabold text-white">0</div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-5">
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Panggilan API</span>
+          <div id="dash-total-usage" class="mt-2 text-2xl font-extrabold text-cyan-400">0</div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-5">
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Sisa Kuota Harian</span>
+          <div id="dash-remaining-quota" class="mt-2 text-2xl font-extrabold text-emerald-400">1,000</div>
+        </div>
+      </div>
+
+      <!-- NOTIFIKASI API KEY BARU SAAT REFRESH / GENERATE -->
+      <div id="new-key-alert" class="hidden mb-6 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-5">
+        <div class="flex items-start justify-between">
+          <div>
+            <h4 class="font-bold text-emerald-400 text-sm flex items-center gap-2">
+              <span>🎉 API Key Baru Berhasil Diterbitkan!</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-1">Simpan API Key di bawah ini sekarang. Demi keamanan, kuncinya tidak akan ditampilkan lagi setelah Anda menutup pesan ini.</p>
+            <div class="mt-3 flex items-center gap-2">
+              <code id="new-api-key-value" class="bg-slate-950 px-3 py-1.5 rounded-lg text-emerald-300 font-mono text-sm border border-emerald-500/30 select-all">nusa_live_...</code>
+              <button onclick="copyToClipboard('new-api-key-value')" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-lg transition-colors">
+                Salin Key
+              </button>
+            </div>
+          </div>
+          <button onclick="document.getElementById('new-key-alert').classList.add('hidden')" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+      </div>
+
+      <!-- TABEL API KEYS -->
+      <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl overflow-hidden shadow-xl">
+        <div class="px-6 py-4 border-b border-slate-700/60 flex items-center justify-between">
+          <h3 class="font-bold text-white text-base">Daftar API Key Saya</h3>
+          <span class="text-xs text-slate-400">Gunakan header <code class="text-cyan-400 bg-slate-900 px-1.5 py-0.5 rounded">x-api-key</code></span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm text-slate-300">
+            <thead class="bg-slate-900/80 text-xs font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-700/60">
+              <tr>
+                <th class="px-6 py-3.5">Nama API Key</th>
+                <th class="px-6 py-3.5">Prefix Identifier</th>
+                <th class="px-6 py-3.5">Status</th>
+                <th class="px-6 py-3.5">Penggunaan / Limit</th>
+                <th class="px-6 py-3.5">Terakhir Digunakan</th>
+                <th class="px-6 py-3.5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="api-keys-table-body" class="divide-y divide-slate-700/50">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATASET KOTA EXPLORER (50+ DATASETS) -->
+  <section id="explorer" class="py-16 border-b border-slate-800 bg-slate-950 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Live SaaS Datasets</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1">Dataset Cuaca 50+ Kota Indonesia</h2>
+          <p class="text-sm text-slate-400 mt-1">Data kompleks cuaca, suhu (°C), kelembaban (%), Indeks AQI, Indeks UV, dan stasiun BMKG.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <input
+            type="text"
+            id="search-city-input"
+            onkeyup="filterDatasets()"
+            placeholder="Cari kota, provinsi, atau pulau..."
+            class="px-4 py-2 text-sm rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 w-full sm:w-64"
+          />
+          <select id="filter-island" onchange="filterDatasets()" class="px-3 py-2 text-sm rounded-xl bg-slate-900 border border-slate-700 text-slate-300 focus:outline-none focus:border-cyan-500">
+            <option value="">Semua Wilayah</option>
+            <option value="Jawa">Jawa</option>
+            <option value="Sumatra">Sumatra</option>
+            <option value="Kalimantan">Kalimantan</option>
+            <option value="Sulawesi">Sulawesi</option>
+            <option value="Bali & Nusa Tenggara">Bali & Nusa Tenggara</option>
+            <option value="Maluku">Maluku</option>
+            <option value="Papua">Papua</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- DATASETS TABLE -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm text-slate-300">
+            <thead class="bg-slate-800/80 text-xs font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-700">
+              <tr>
+                <th class="px-6 py-4">Kota / Stasiun</th>
+                <th class="px-6 py-4">Provinsi & Wilayah</th>
+                <th class="px-6 py-4">Suhu (°C)</th>
+                <th class="px-6 py-4">Kondisi Cuaca</th>
+                <th class="px-6 py-4">Kualitas Udara (AQI)</th>
+                <th class="px-6 py-4">Kelembaban / UV</th>
+              </tr>
+            </thead>
+            <tbody id="dataset-table-body" class="divide-y divide-slate-800">
+              <!-- Loaded dynamically via fetch -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE API CONSOLE TESTER -->
+  <section id="console" class="py-16 border-b border-slate-800 bg-slate-900 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Interactive Playground</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">SaaS API Console Tester</h2>
+        <p class="text-sm text-slate-400 mt-1">Uji coba langsung pengiriman request API dengan header `x-api-key` dari browser Anda.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- REQUEST PANEL -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-white text-base mb-4 flex items-center gap-2">
+              <span>🛠️ Form Request API</span>
+            </h3>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Header API Key (x-api-key)</label>
+                <input
+                  type="text"
+                  id="tester-api-key"
+                  placeholder="nusa_live_demo1234567890abcdef123456"
+                  value="nusa_live_demo1234567890abcdef123456"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-mono text-sm focus:outline-none focus:border-cyan-500"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Pilih Endpoint API</label>
+                <select id="tester-endpoint" onchange="updateEndpointPreset()" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-cyan-500">
+                  <option value="/api/v1/weather">GET /api/v1/weather (Daftar 50+ Kota)</option>
+                  <option value="/api/v1/weather/city/Jakarta Pusat">GET /api/v1/weather/city/Jakarta Pusat</option>
+                  <option value="/api/v1/weather/city/Surabaya">GET /api/v1/weather/city/Surabaya</option>
+                  <option value="/api/v1/weather/aqi/rankings">GET /api/v1/weather/aqi/rankings (Ranking AQI)</option>
+                  <option value="/api/v1/weather/stats">GET /api/v1/weather/stats (Statistik Rata-rata)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">URL Endpoint Lengkap</label>
+                <input
+                  type="text"
+                  id="tester-url"
+                  readonly
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-300 font-mono text-xs"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <button onclick="executeApiTest()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm transition-all shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2">
+              <span>⚡ Jalankan Request API</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RESPONSE JSON PANEL -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-white text-base flex items-center gap-2">
+              <span>📡 Respon JSON API</span>
+            </h3>
+            <span id="response-status-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400">Status: Ready</span>
+          </div>
+
+          <pre id="response-json-viewer" class="flex-1 bg-slate-900 border border-slate-800 rounded-xl p-4 text-emerald-400 text-xs overflow-y-auto max-h-96 leading-relaxed">
+// Respon JSON dari server akan muncul di sini...
+          </pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOKUMENTASI API & CODE SNIPPETS -->
+  <section id="docs" class="py-16 border-b border-slate-800 bg-slate-950 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Developer Quickstart</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Dokumentasi API & Integrasi Code</h2>
+        <p class="text-sm text-slate-400 mt-1">Contoh penggunaan API Key pada berbagai bahasa pemrograman.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Node.js / JavaScript -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <h4 class="font-bold text-white text-sm mb-3 flex items-center gap-2">
+            <span class="text-amber-400">⚡</span> JavaScript / Node.js (Fetch)
+          </h4>
+          <pre class="bg-slate-950 p-4 rounded-xl text-slate-300 text-xs overflow-x-auto leading-relaxed border border-slate-800">
+const response = await fetch('http://localhost:3000/api/v1/weather', {
+  headers: {
+    'x-api-key': 'nusa_live_demo1234567890abcdef123456'
+  }
+});
+const data = await response.json();
+console.log(data);
+          </pre>
+        </div>
+
+        <!-- Python -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <h4 class="font-bold text-white text-sm mb-3 flex items-center gap-2">
+            <span class="text-blue-400">🐍</span> Python (Requests)
+          </h4>
+          <pre class="bg-slate-950 p-4 rounded-xl text-slate-300 text-xs overflow-x-auto leading-relaxed border border-slate-800">
+import requests
+
+headers = {
+    'x-api-key': 'nusa_live_demo1234567890abcdef123456'
+}
+res = requests.get('http://localhost:3000/api/v1/weather', headers=headers)
+print(res.json())
+          </pre>
+        </div>
+
+        <!-- cURL -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <h4 class="font-bold text-white text-sm mb-3 flex items-center gap-2">
+            <span class="text-emerald-400">💻</span> cURL / Terminal
+          </h4>
+          <pre class="bg-slate-950 p-4 rounded-xl text-slate-300 text-xs overflow-x-auto leading-relaxed border border-slate-800">
+curl -X GET "http://localhost:3000/api/v1/weather" \
+  -H "x-api-key: nusa_live_demo1234567890abcdef123456"
+          </pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL LOGIN -->
+  <div id="login-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-6 shadow-2xl relative">
+      <button onclick="closeModal('login-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white">✕</button>
+      <h3 class="text-xl font-bold text-white mb-1">Masuk Akun Developer</h3>
+      <p class="text-xs text-slate-400 mb-6">Masukan kredensial untuk mengakses Dashboard API Key.</p>
+
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Email</label>
+          <input type="email" id="login-email" required placeholder="zaky@developer.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyan-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyan-500" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all shadow-md shadow-cyan-500/20">
+          Login ke Console
+        </button>
+      </form>
+
+      <p class="text-xs text-slate-500 text-center mt-4">
+        Belum punya akun? <a href="#" onclick="closeModal('login-modal'); openModal('register-modal')" class="text-cyan-400 font-semibold underline">Daftar sekarang</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- MODAL REGISTER -->
+  <div id="register-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-6 shadow-2xl relative">
+      <button onclick="closeModal('register-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white">✕</button>
+      <h3 class="text-xl font-bold text-white mb-1">Daftar Akun Developer SaaS</h3>
+      <p class="text-xs text-slate-400 mb-6">Dapatkan Token JWT dan API Key gratis secara langsung.</p>
+
+      <form onsubmit="handleRegister(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Nama Lengkap</label>
+          <input type="text" id="reg-name" required placeholder="Budi Santoso" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyan-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Email</label>
+          <input type="email" id="reg-email" required placeholder="budi@dev.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyan-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Password</label>
+          <input type="password" id="reg-password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyan-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Pilih Paket SaaS</label>
+          <select id="reg-plan" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyan-500">
+            <option value="Free">Free Plan (1,000 Panggilan API / Hari)</option>
+            <option value="Pro">Pro Plan (10,000 Panggilan API / Hari)</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all shadow-md shadow-cyan-500/20">
+          Buat Akun & API Key
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="mt-auto border-t border-slate-800 py-8 bg-slate-950 text-slate-500 text-xs text-center">
+    <div class="max-w-7xl mx-auto px-4">
+      <p>© 2026 NusantaraWeather SaaS API Platform — UCP-2 Final Project. Built with Express.js, JWT, PostgreSQL/Supabase, and Vercel.</p>
+    </div>
+  </footer>
+
+  <!-- FRONTEND SCRIPT -->
+  <script>
+    let allDatasets = [];
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function copyToClipboard(elementId) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text);
+      alert('API Key berhasil disalin ke clipboard!');
+    }
+
+    // Check login session state on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateEndpointPreset();
+      loadDatasets();
+      checkAuthSession();
+    });
+
+    function checkAuthSession() {
+      const token = localStorage.getItem('saas_jwt_token');
+      const userStr = localStorage.getItem('saas_user_info');
+
+      if (token && userStr) {
+        const user = JSON.parse(userStr);
+        document.getElementById('guest-nav-actions').classList.add('hidden');
+        document.getElementById('user-nav-actions').classList.remove('hidden');
+        document.getElementById('dashboard-section').classList.remove('hidden');
+        
+        document.getElementById('nav-user-name').innerText = user.name;
+        document.getElementById('dash-user-name').innerText = user.name;
+        document.getElementById('dash-plan-tier').innerText = user.plan_tier + ' Plan';
+        
+        loadUserKeys();
+      } else {
+        document.getElementById('guest-nav-actions').classList.remove('hidden');
+        document.getElementById('user-nav-actions').classList.add('hidden');
+        document.getElementById('dashboard-section').classList.add('hidden');
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (data.success) {
+          localStorage.setItem('saas_jwt_token', data.data.token);
+          localStorage.setItem('saas_user_info', JSON.stringify(data.data.user));
+          closeModal('login-modal');
+          checkAuthSession();
+          alert('Login Berhasil! Token JWT disimpan.');
+        } else {
+          alert('Login Gagal: ' + data.message);
+        }
+      } catch (err) {
+        alert('Error login: ' + err.message);
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value;
+      const email = document.getElementById('reg-email').value;
+      const password = document.getElementById('reg-password').value;
+      const plan_tier = document.getElementById('reg-plan').value;
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password, plan_tier })
+        });
+        const data = await res.json();
+        if (data.success) {
+          localStorage.setItem('saas_jwt_token', data.data.token);
+          localStorage.setItem('saas_user_info', JSON.stringify(data.data.user));
+          closeModal('register-modal');
+          checkAuthSession();
+
+          if (data.data.initialApiKey) {
+            document.getElementById('new-key-alert').classList.remove('hidden');
+            document.getElementById('new-api-key-value').innerText = data.data.initialApiKey.apiKey;
+            document.getElementById('tester-api-key').value = data.data.initialApiKey.apiKey;
+          }
+          alert('Registrasi Berhasil! API Key Pertama Anda Diterbitkan.');
+        } else {
+          alert('Registrasi Gagal: ' + data.message);
+        }
+      } catch (err) {
+        alert('Error register: ' + err.message);
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('saas_jwt_token');
+      localStorage.removeItem('saas_user_info');
+      checkAuthSession();
+    }
+
+    async function loadUserKeys() {
+      const token = localStorage.getItem('saas_jwt_token');
+      if (!token) return;
+
+      try {
+        const res = await fetch('/api/keys', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        const data = await res.json();
+        if (data.success) {
+          const tbody = document.getElementById('api-keys-table-body');
+          tbody.innerHTML = '';
+
+          let totalCalls = 0;
+          let activeKeys = 0;
+
+          data.data.forEach(k => {
+            if (k.is_active) activeKeys++;
+            totalCalls += k.usage_count;
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td class="px-6 py-4 font-semibold text-white">${k.key_name}</td>
+              <td class="px-6 py-4 font-mono text-cyan-400 text-xs">${k.api_key_prefix}...</td>
+              <td class="px-6 py-4">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold ${k.is_active ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}">
+                  ${k.is_active ? 'Aktif' : 'Revoked'}
+                </span>
+              </td>
+              <td class="px-6 py-4 font-mono text-xs">${k.usage_count} / ${k.rate_limit} calls</td>
+              <td class="px-6 py-4 text-xs text-slate-400">${k.last_used_at ? new Date(k.last_used_at).toLocaleString('id-ID') : 'Belum pernah'}</td>
+              <td class="px-6 py-4 text-right">
+                ${k.is_active ? `<button onclick="revokeKey('${k.id}')" class="px-3 py-1 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-lg text-xs font-semibold border border-red-500/20">Revoke</button>` : '<span class="text-xs text-slate-500">Non-Aktif</span>'}
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+
+          document.getElementById('dash-active-keys-count').innerText = activeKeys;
+          document.getElementById('dash-total-usage').innerText = totalCalls;
+        }
+      } catch (err) {
+        console.error('Error loadUserKeys:', err);
+      }
+    }
+
+    async function generateNewKey() {
+      const token = localStorage.getItem('saas_jwt_token');
+      if (!token) return;
+
+      const key_name = prompt('Masukkan Nama untuk API Key Baru Anda (Contoh: Mobile App Key):');
+      if (!key_name) return;
+
+      try {
+        const res = await fetch('/api/keys/generate', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify({ key_name })
+        });
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('new-key-alert').classList.remove('hidden');
+          document.getElementById('new-api-key-value').innerText = data.data.apiKey;
+          document.getElementById('tester-api-key').value = data.data.apiKey;
+          loadUserKeys();
+        } else {
+          alert('Gagal generate key: ' + data.message);
+        }
+      } catch (err) {
+        alert('Error generateKey: ' + err.message);
+      }
+    }
+
+    async function revokeKey(id) {
+      if (!confirm('Apakah Anda yakin ingin mencabut API Key ini? Aksi ini tidak dapat dibatalkan.')) return;
+      const token = localStorage.getItem('saas_jwt_token');
+
+      try {
+        const res = await fetch(`/api/keys/${id}/revoke`, {
+          method: 'DELETE',
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert('API Key berhasil dicabut!');
+          loadUserKeys();
+        }
+      } catch (err) {
+        alert('Error revokeKey: ' + err.message);
+      }
+    }
+
+    // Load 50+ Datasets
+    async function loadDatasets() {
+      try {
+        const apiKey = document.getElementById('tester-api-key').value;
+        const res = await fetch('/api/v1/weather?limit=100', {
+          headers: { 'x-api-key': apiKey }
+        });
+        const data = await res.json();
+        if (data.success) {
+          allDatasets = data.data;
+          renderDatasetsTable(allDatasets);
+        }
+      } catch (err) {
+        console.error('Error loadDatasets:', err);
+      }
+    }
+
+    function renderDatasetsTable(data) {
+      const tbody = document.getElementById('dataset-table-body');
+      tbody.innerHTML = '';
+
+      if (!data || data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-8 text-center text-slate-400">Tidak ada data cuaca. Silakan jalankan perintah <code>npm run seed</code> di terminal.</td></tr>`;
+        return;
+      }
+
+      data.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="px-6 py-4">
+            <div class="font-bold text-white text-base">${item.city}</div>
+            <div class="text-xs font-mono text-cyan-400">Kode Stasiun: ${item.station_code}</div>
+          </td>
+          <td class="px-6 py-4">
+            <div class="text-slate-200">${item.province}</div>
+            <div class="text-xs text-slate-400 font-semibold">${item.island}</div>
+          </td>
+          <td class="px-6 py-4 font-extrabold text-cyan-400 text-lg">
+            ${item.temperature}°C
+          </td>
+          <td class="px-6 py-4">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">
+              ${item.weather_condition}
+            </span>
+          </td>
+          <td class="px-6 py-4">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${item.aqi <= 50 ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : item.aqi <= 100 ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' : 'bg-red-500/20 text-red-400 border border-red-500/30'}">
+              AQI ${item.aqi} - ${item.aqi_category}
+            </span>
+          </td>
+          <td class="px-6 py-4 text-xs text-slate-400">
+            <div>Kelembaban: <strong class="text-white">${item.humidity}%</strong></div>
+            <div>UV Index: <strong class="text-white">${item.uv_index}</strong></div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterDatasets() {
+      const search = document.getElementById('search-city-input').value.toLowerCase();
+      const island = document.getElementById('filter-island').value;
+
+      const filtered = allDatasets.filter(item => {
+        const matchesSearch = item.city.toLowerCase().includes(search) || item.province.toLowerCase().includes(search) || item.weather_condition.toLowerCase().includes(search);
+        const matchesIsland = island === '' || item.island === island;
+        return matchesSearch && matchesIsland;
+      });
+
+      renderDatasetsTable(filtered);
+    }
+
+    function updateEndpointPreset() {
+      const select = document.getElementById('tester-endpoint');
+      document.getElementById('tester-url').value = window.location.origin + select.value;
+    }
+
+    async function executeApiTest() {
+      const apiKey = document.getElementById('tester-api-key').value;
+      const endpoint = document.getElementById('tester-endpoint').value;
+      const jsonViewer = document.getElementById('response-json-viewer');
+      const badge = document.getElementById('response-status-badge');
+
+      jsonViewer.innerText = 'Mengirim request HTTP ke ' + endpoint + '...';
+
+      try {
+        const res = await fetch(endpoint, {
+          headers: { 'x-api-key': apiKey }
+        });
+        const data = await res.json();
+
+        badge.innerText = `HTTP ${res.status} ${res.ok ? 'OK' : 'Error'}`;
+        badge.className = `px-2.5 py-1 rounded-full text-xs font-bold ${res.ok ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-red-500/20 text-red-400 border border-red-500/30'}`;
+
+        jsonViewer.innerText = JSON.stringify(data, null, 2);
+
+        // Jika user logged in, update daftar key setelah dipanggil
+        if (localStorage.getItem('saas_jwt_token')) loadUserKeys();
+      } catch (err) {
+        badge.innerText = 'HTTP Error';
+        jsonViewer.innerText = 'Gagal melakukan request API: ' + err.message;
+      }
+    }
+  </script>
+</body>
+</html>

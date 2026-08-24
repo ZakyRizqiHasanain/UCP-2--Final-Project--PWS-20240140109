@@ -1,0 +1,32 @@
+# 🔒 Secret Environment Variables (Kredensial & Password DB)
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+*.env
+
+# 📦 Dependencies (Folder Library Node.js - Ukuran Sangat Besar)
+node_modules/
+/node_modules
+
+# 🗄️ Local Database & Storage Files
+*.sqlite
+*.db
+nusantara_weather_db.sqlite
+
+# 📝 Log Files & Debugging
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# ☁️ Vercel Build & Cache Directory
+.vercel
+.cache/
+
+# 💻 System & IDE Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
