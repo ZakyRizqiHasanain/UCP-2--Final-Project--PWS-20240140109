@@ -1,7 +1,6 @@
 require('dotenv').config();
 const { Sequelize } = require('sequelize');
 const pg = require('pg');
-const path = require('path');
 
 let sequelize;
 
@@ -26,12 +25,12 @@ if (dbUrl) {
       idle: 10000
     }
   });
-} else if (process.env.DB_PASS) {
-  // PostgreSQL / pgAdmin Lokal
+} else {
+  // PostgreSQL Lokal / Default fallback
   sequelize = new Sequelize(
-    process.env.DB_NAME || 'nusantara_weather_db',
+    process.env.DB_NAME || 'postgres',
     process.env.DB_USER || 'postgres',
-    process.env.DB_PASS,
+    process.env.DB_PASS || '',
     {
       host: process.env.DB_HOST || 'localhost',
       port: process.env.DB_PORT || 5432,
@@ -40,14 +39,6 @@ if (dbUrl) {
       logging: false
     }
   );
-} else {
-  // SQLite Fallback (Untuk Pengujian Lokal)
-  const storagePath = path.join(__dirname, '..', 'nusantara_weather_db.sqlite');
-  sequelize = new Sequelize({
-    dialect: 'sqlite',
-    storage: storagePath,
-    logging: false
-  });
 }
 
 module.exports = sequelize;
